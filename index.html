@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lukas Mensa - Portfolio BTS SIO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background-color: rgba(10,10,10,0.95);
+            padding: 15px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a2e;
+        }
+        .nav-logo { font-size:1.4rem; font-weight:700; color:#4a90e2; text-decoration:none; }
+        .nav-links { display:flex; list-style:none; gap:30px; }
+        .nav-links a { color:#cccccc; text-decoration:none; font-size:.95rem; transition:color .3s; }
+        .nav-links a:hover { color:#4a90e2; }
+
+        /* ── HERO ── */
+        #accueil {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-start;
+            padding: 100px 80px 60px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0d1b2a 100%);
+            position: relative; overflow: hidden;
+        }
+        #accueil::before {
+            content:''; position:absolute; top:-50%; right:-10%;
+            width:600px; height:600px;
+            background: radial-gradient(circle, rgba(74,144,226,.08) 0%, transparent 70%);
+            pointer-events:none;
+        }
+        .hero-label {
+            font-size:.8rem; font-weight:600; letter-spacing:.15em;
+            text-transform:uppercase; color:#4a90e2; margin-bottom:20px;
+        }
+        #accueil h1 {
+            font-size: clamp(2.2rem,5vw,3.5rem);
+            font-weight:700; line-height:1.2; margin-bottom:20px; max-width:700px;
+        }
+        #accueil > p { font-size:1.05rem; color:#999; max-width:580px; margin-bottom:35px; }
+        .hero-photo {
+            position:absolute; right:80px; top:50%; transform:translateY(-50%);
+            width:320px; height:320px; border-radius:50%; object-fit:cover;
+            border:3px solid #1a3a5c;
+            box-shadow: 0 0 40px rgba(74,144,226,.15);
+        }
+        .hero-btns { display:flex; gap:15px; }
+        .btn-primary {
+            background:#4a90e2; color:white; padding:12px 28px;
+            border-radius:6px; text-decoration:none; font-weight:600; font-size:.9rem;
+            transition: background .3s, transform .2s;
+        }
+        .btn-primary:hover { background:#357abd; transform:translateY(-1px); }
+        .btn-outline {
+            border:1px solid #333; color:#ccc; padding:12px 28px;
+            border-radius:6px; text-decoration:none; font-weight:600; font-size:.9rem;
+            transition: border-color .3s, color .3s;
+        }
+        .btn-outline:hover { border-color:#4a90e2; color:#4a90e2; }
+
+        /* ── SECTIONS ── */
+        section { padding: 80px 80px; }
+        .container { max-width:1100px; margin:0 auto; }
+        .section-number {
+            font-size:.75rem; font-weight:600; letter-spacing:.15em;
+            text-transform:uppercase; color:#4a90e2; margin-bottom:10px;
+        }
+        section h2 { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; margin-bottom:15px; }
+        .section-intro { color:#888; max-width:660px; margin-bottom:50px; font-size:.98rem; }
+        #parcours { background:#0d0d0d; }
+        #projets  { background:#0a0a0a; }
+        #veille   { background:#0d0d0d; }
+
+        /* ── PARCOURS ── */
+        .parcours-subsection { margin-bottom:55px; }
+        .parcours-subsection h3 { font-size:1.4rem; font-weight:600; margin-bottom:14px; }
+        .parcours-subsection p { color:#999; font-size:.95rem; margin-bottom:14px; max-width:800px; }
+        .img-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
+        .img-row img { height:210px; border-radius:8px; object-fit:cover; border:1px solid #1e1e2e; }
+        .img-caption { font-size:.78rem; color:#555; margin-top:5px; font-style:italic; }
+
+        /* ── LISTES PROJET ── */
+        .project-lists { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:55px; }
+        .list-card { background:#111118; border:1px solid #1e1e2e; border-radius:10px; padding:25px; }
+        .list-card h4 {
+            font-size:.85rem; font-weight:600; letter-spacing:.08em;
+            text-transform:uppercase; color:#4a90e2; margin-bottom:15px;
+        }
+        .list-card ul { list-style:none; }
+        .list-card li {
+            padding:7px 0; border-bottom:1px solid #1a1a2a;
+            font-size:.9rem; color:#aaa;
+            display:flex; align-items:flex-start; gap:8px;
+        }
+        .list-card li:last-child { border-bottom:none; }
+        .list-card li::before { content:'→'; color:#4a90e2; flex-shrink:0; margin-top:1px; }
+
+        /* ── SECTIONS PROJET DÉTAIL ── */
+        .project-section { margin-bottom:55px; }
+        .project-section h3 { font-size:1.35rem; font-weight:600; margin-bottom:14px; }
+        .project-section h4 { font-size:1rem; font-weight:600; margin:22px 0 9px; color:#ccc; }
+        .project-section p { color:#999; font-size:.95rem; margin-bottom:14px; max-width:820px; }
+
+        .sisr-modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px,1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .sisr-module {
+            background: #111820;
+            border: 1px solid #1e2d40;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sisr-module-title {
+            font-size:.9rem; font-weight:700; color:#fff;
+            margin-bottom:8px;
+            display:flex; align-items:center; gap:8px;
+        }
+        .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+        .dot-rack    { background:#f0a500; }
+        .dot-proxmox { background:#e74c3c; }
+        .dot-ad      { background:#2ecc71; }
+        .dot-zabbix  { background:#4a90e2; }
+        .sisr-module p { color:#777; font-size:.84rem; line-height:1.6; margin:0; }
+        .sisr-module .tags { margin-top:10px; display:flex; flex-wrap:wrap; gap:5px; }
+        .tag {
+            background:rgba(74,144,226,.1); color:#4a90e2;
+            font-size:.7rem; font-weight:600;
+            padding:2px 8px; border-radius:4px; letter-spacing:.04em;
+        }
+
+        .sisr-baie-imgs { display:flex; flex-wrap:wrap; gap:12px; margin-top:5px; }
+        .sisr-baie-imgs .img-item { display:flex; flex-direction:column; gap:4px; }
+        .sisr-baie-imgs img {
+            height:210px; border-radius:8px; object-fit:cover;
+            border:1px solid #1e2d40;
+        }
+        .sisr-baie-imgs img.logo-bg {
+            object-fit: contain;
+            padding: 18px;
+            background: #fff;
+        }
+
+        /* ── COMPÉTENCES ── */
+        .skills-link {
+            display:inline-flex; align-items:center; gap:8px;
+            background:#111118; border:1px solid #1e1e2e; color:#ccc;
+            padding:14px 24px; border-radius:8px; text-decoration:none;
+            font-size:.9rem; font-weight:500; margin-top:8px;
+            transition: border-color .3s, color .3s;
+        }
+        .skills-link:hover { border-color:#4a90e2; color:#4a90e2; }
+
+        /* ── VEILLE ── */
+        .sources-grid {
+            display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+            gap:15px; margin-bottom:45px;
+        }
+        .source-card {
+            background:#111118; border:1px solid #1e1e2e;
+            border-radius:10px; padding:18px; text-align:center;
+        }
+        .source-card .emoji { font-size:1.5rem; margin-bottom:8px; }
+        .source-card h4 { font-size:.88rem; font-weight:600; margin-bottom:4px; }
+        .source-card a { color:#4a90e2; font-size:.78rem; text-decoration:none; }
+        .veille-article h3 { font-size:1.2rem; font-weight:600; margin-bottom:14px; }
+        .veille-article h4 { font-size:.95rem; font-weight:600; color:#4a90e2; margin:20px 0 8px; }
+        .veille-article p { color:#888; font-size:.93rem; margin-bottom:12px; max-width:820px; }
+        .veille-article ul { list-style:none; margin:10px 0 14px; }
+        .veille-article ul li { color:#888; font-size:.93rem; padding:3px 0; }
+        .veille-article ul li::before { content:'• '; color:#4a90e2; }
+        .micode-banner img { max-width:100%; border-radius:8px; border:1px solid #1e1e2e; margin-bottom:12px; }
+
+        /* ── FOOTER ── */
+        footer { background:#080808; border-top:1px solid #1a1a2e; padding:50px 80px 30px; }
+        .footer-grid {
+            max-width:1100px; margin:0 auto;
+            display:grid; grid-template-columns:1.5fr 1fr 1fr;
+            gap:40px; margin-bottom:35px;
+        }
+        .footer-brand .brand-name { font-size:1.1rem; font-weight:700; color:#4a90e2; margin-bottom:8px; }
+        .footer-brand .brand-desc { color:#555; font-size:.85rem; }
+        .footer-col h5 {
+            font-size:.75rem; font-weight:600; letter-spacing:.12em;
+            text-transform:uppercase; color:#555; margin-bottom:12px;
+        }
+        .footer-col ul { list-style:none; }
+        .footer-col li { margin-bottom:6px; }
+        .footer-col a { color:#888; font-size:.88rem; text-decoration:none; transition:color .2s; }
+        .footer-col a:hover { color:#4a90e2; }
+        .footer-bottom {
+            max-width:1100px; margin:0 auto;
+            padding-top:18px; border-top:1px solid #151515;
+            color:#333; font-size:.82rem;
+        }
+
+        @media (max-width:900px) {
+            #accueil { padding:120px 30px 60px; }
+            .hero-photo { display:none; }
+            section { padding:60px 30px; }
+            .project-lists { grid-template-columns:1fr; }
+            .footer-grid { grid-template-columns:1fr; }
+            footer { padding:40px 30px 25px; }
+            .sisr-modules { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#accueil" class="nav-logo">Lukas Mensa</a>
+    <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#veille">Veille</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+    <div class="hero-label">Portfolio Professionnel</div>
+    <h1>Bonjour, Bienvenue sur mon portfolio</h1>
+    <p>Un portfolio est un moyen de présenter mon parcours scolaire et professionnel, ainsi que les projets que j'ai menés en entreprise. C'est aussi un espace pour partager ma veille technologique. N'hésitez pas à explorer et à me contacter pour en savoir plus.</p>
+    <div class="hero-btns">
+        <a href="#parcours" class="btn-primary">Mon Parcours</a>
+        <a href="#projets" class="btn-outline">Mes Projets</a>
+    </div>
+    <img src="https://static.wixstatic.com/media/27cb0c_a68a068ede534e24ae9074f20891af02~mv2.jpg/v1/crop/x_0,y_744,w_2976,h_2976/fill/w_480,h_480,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/1A8A4971_JPG.jpg" alt="Lukas Mensa" class="hero-photo" />
+</section>
+
+<!-- PRÉSENTATION -->
+<section style="background:#080808; padding:60px 80px;">
+    <div class="container">
+        <div class="section-number">01 / PRÉSENTATION</div>
+        <h2>Pourquoi ce portfolio ?</h2>
+        <p class="section-intro">Dans le cadre de ma formation, j'ai réalisé plusieurs tâches à mettre en valeur. Ce portfolio étant une opportunité de valoriser mon parcours, scolaire et professionnel, mes projets menés, ainsi qu'une veille technologique que je mène.</p>
+        <p style="color:#888;font-size:.95rem;">Vous pourrez découvrir tout ceci en naviguant à travers les différentes sections afin de vous diriger vers les pages convenantes !</p>
+    </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+    <div class="container">
+        <div class="section-number">02 / FORMATION</div>
+        <h2>Parcours scolaire et expériences professionnelles</h2>
+        <p class="section-intro">Étant passé par différentes étapes, je développe dans cette section mon parcours scolaire et professionnel. Bachelier, Employé en CDI, Reconversion, tout est recensé dans cette page où vous pourrez en apprendre plus sur moi et mes ambitions.</p>
+
+        <div class="parcours-subsection">
+            <h3>Baccalauréat</h3>
+            <p>Lycéen dans l'établissement de Jacques Arsène d'Arsonval à Brive-la-Gaillarde en Corrèze, je décroche mon premier diplôme majeur en 2022 qui est le baccalauréat général spécialité : AMC (Anglais Monde Contemporain), CAV (Cinéma Audio-Visuel) et option Italien.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_a355f6dd501540b8a249e47abddf25df~mv2.png/v1/fill/w_396,h_249,al_c,lg_1,q_85,enc_avif,quality_auto/27cb0c_a355f6dd501540b8a249e47abddf25df~mv2.png" alt="Logo Lycée" />
+                <img src="https://static.wixstatic.com/media/27cb0c_0bfa5c6ff6c14849a109d09d25cb2503~mv2.jpeg/v1/fill/w_419,h_263,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/chantier-cite-scolaire-d-arsonval-travaux-lycee-college_3972966.jpeg" alt="Vue du lycée" />
+                <img src="https://static.wixstatic.com/media/27cb0c_1bedc5faa18644dab14f882d7fd148d3~mv2.png/v1/fill/w_393,h_269,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/image_2025-06-14_141704904.png" alt="Lycée d'Arsonval" />
+            </div>
+            <p style="margin-top:18px;">D'abord intéressé par le milieu du Cinéma, je me spécialise dans l'audiovisuel avec la spécialité CAV, rare en France, qui me donne l'opportunité de construire mon diplôme autour de ceci. J'ai pu avoir accès à du matériel professionnel, ceci était une première rencontre avec du média informatique, bien avant d'en arriver où j'en suis aujourd'hui.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/11062b_979c6676ddf4470b947910899893c74e~mv2.jpg/v1/fill/w_422,h_372,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_979c6676ddf4470b947910899893c74e~mv2.jpg" alt="Matériel audiovisuel" />
+                <img src="https://static.wixstatic.com/media/0fc820b444c64c6da606fc2fa09830cc.jpg/v1/fill/w_422,h_372,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Film%20Reels.jpg" alt="Film Reels" />
+                <img src="https://static.wixstatic.com/media/7c7ed1f7f96a4740be0df4f223475588.jpg/v1/fill/w_409,h_275,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/7c7ed1f7f96a4740be0df4f223475588.jpg" alt="Équipement photo" />
+                <img src="https://static.wixstatic.com/media/11062b_cdde939992964b469aafdcfb6e07bb55~mv2.jpg/v1/fill/w_392,h_221,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Tournage%20de%20mode%20en%20studio.jpg" alt="Tournage studio" />
+                <img src="https://static.wixstatic.com/media/85cdf4fe7e9544a38b05adc2a54dba92.jpg/v1/fill/w_439,h_247,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Configuration%20de%20Photoshoot.jpg" alt="Configuration Photoshoot" />
+            </div>
+        </div>
+
+        <div class="parcours-subsection">
+            <h3>Emploi en CDI</h3>
+            <p>Le bac obtenu, je décide d'arrêter les études d'audiovisuel en raison d'un manque cruel de places dans les écoles supérieures me fermant toutes les portes. Je trouve alors un CDI en restauration rapide, m'offrant une première expérience et un premier contact avec le monde professionnel.</p>
+            <p>Cette période m'a enseigné la vie en entreprise et son fonctionnement, me faisant acquérir des compétences telles que la gestion des stocks, la rapidité d'exécution, ou encore, la coordination et l'adaptation d'un travail en équipe. Ayant passé près de 1 an à y travailler de Août 2023 à Juin 2024, cette opportunité m'a permis d'économiser de l'argent et de me payer des études vers un domaine qui m'a plu sur le tard, l'informatique.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_98b6ec872d5e44cdb2784a0df089338d~mv2.jpg/v1/fill/w_345,h_230,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_6193_1.jpg" alt="Restaurant" />
+                <img src="https://static.wixstatic.com/media/27cb0c_ade513fa593c4ed4b69e92cd4761b988~mv2.webp/v1/fill/w_230,h_155,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/kuala-lumpur-malaysia-november-22-600nw-2501185993.webp" alt="Restaurant extérieur" />
+                <img src="https://static.wixstatic.com/media/11062b_e3ab7525c569460caceef63962c99b26~mv2.jpg/v1/fill/w_311,h_218,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/restaurant%20int%C3%A9rieur.jpg" alt="Intérieur restaurant" />
+            </div>
+        </div>
+
+        <div class="parcours-subsection">
+            <h3>Reprise des études, rencontre avec l'Informatique</h3>
+            <p>Me voilà enfin arrivé dans le milieu des études supérieures, préparant un BTS SIO (Services Informatique aux Organisations). Je redéménage en Île-de-France pour suivre cette formation à l'école IPSSI de Marne-la-Vallée proposant 2 options de spécialités : SLAM (Solutions Logiciels et Applications Métiers) et SISR (Solutions d'Infrastructure Système et Réseaux).</p>
+            <p>Au premier semestre de cette première année, j'ai pu expérimenter les 2 spécialités de cette formation, m'offrant des connaissances dans les 2 domaines. Je décide, cependant de choisir l'option de spécialité SISR pour me spécialiser dans l'infrastructure réseaux. Ma formation comprend une brève mais complète introduction au domaine de la cybersécurité ce qui me permet d'ouvrir davantage mes horizons dans le domaine de l'informatique.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_e8ac33c13bb747ea98d781a28f9ff6d8~mv2.jpg/v1/fill/w_370,h_247,al_c,lg_1,q_80,enc_avif,quality_auto/IPSSI-logo-300.jpg" alt="IPSSI Logo" />
+                <img src="https://static.wixstatic.com/media/27cb0c_a84060b49fd147d7bde9ec5427ef56ed~mv2.jpg/v1/fill/w_393,h_262,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IPSSI-Lyon-3-scaled.jpg" alt="IPSSI Campus" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+    <div class="container">
+        <div class="section-number">03 / RÉALISATIONS</div>
+        <h2>Mes projets</h2>
+        <p class="section-intro">Découvrez les projets que j'ai réalisés et menés. Un tableau de compétences est aussi mis en valeur démontrant tous mes apprentissages ainsi que mon évolution dans le milieu de l'informatique.</p>
+        <p style="color:#888;font-size:.95rem;margin-bottom:40px;">Ces projets ont été réalisés au cours de ma formation BTS SIO ainsi qu'en entreprise, lors de mon stage et alternance. Ces domaines sont en progression et seront alimentés quotidiennement.</p>
+
+        <!-- Listes -->
+        <div class="project-lists">
+            <div class="list-card">
+                <h4>Projets Scolaires :</h4>
+                <ul>
+                    <li>Réalisation d'une bibliothèque en ligne (SLAM)</li>
+                    <li>Initiation aux langages de codage (PHP, HTML, SQL, ...) (SLAM)</li>
+                    <li>Réalisation d'un patrimoine réseau pour une entreprise fictive (SISR)</li>
+                    <li>Création de schémas réseaux sur Cisco Packet Tracer (SISR)</li>
+                    <li>Création de machines virtuelles sur VMware (SISR)</li>
+                    <li>Étude des domaines (SISR)</li>
+                    <li>Projet de groupe sur une infrastructure d'une baie (SISR)</li>
+                </ul>
+            </div>
+            <div class="list-card">
+                <h4>Projets en Entreprise :</h4>
+                <ul>
+                    <li>Masterisation d'ordinateurs pour les mettre au format de l'entreprise</li>
+                    <li>Installation de station d'accueil Dell pour les collaborateurs</li>
+                    <li>Support IT et test de matériels informatiques</li>
+                    <li>Brassage et débrassage de prises RJ45</li>
+                    <li>Démontage d'ordinateurs et remplacement de composants</li>
+                    <li>Transfert de données entre ordinateurs</li>
+                    <li>Travail d'équipe avec un autre stagiaire</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLAM -->
+        <div class="project-section">
+            <h3>Projets Scolaire partie SLAM</h3>
+            <p>Lors de ma formation j'ai été amené à réaliser plusieurs projets dans la matière SLAM. N'étant pas ma spécialité de prédilection, ces derniers m'ont permis d'accroître mes compétences et de fructifier mes connaissances en informatique.</p>
+            <p>Ainsi j'ai pu réaliser en binôme une bibliothèque codée en HTML et CSS sur le thème de la saga Star Wars, répertoriant 10 livres et toutes leurs informations. Cette expérience m'a permis de me familiariser avec les différents langages et procédures de programmation et codage.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/11062b_23322e849f0b4b57ba009b9e55878791~mv2.jpg/v1/fill/w_376,h_250,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_23322e849f0b4b57ba009b9e55878791~mv2.jpg" alt="Code" />
+                <img src="https://static.wixstatic.com/media/704318ee9be94acabf28919a734951b8.jpg/v1/fill/w_440,h_293,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Console%20de%20programmation.jpg" alt="Console de programmation" />
+            </div>
+            <div class="img-row" style="margin-top:12px;">
+                <img src="https://static.wixstatic.com/media/11062b_3bc0a742dcc54a698a440056823c715f~mv2.jpg/v1/fill/w_971,h_399,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_3bc0a742dcc54a698a440056823c715f~mv2.jpg" alt="Bibliothèque Star Wars" style="height:120px;" />
+            </div>
+            <p class="img-caption">Projet bibliothèque Star Wars</p>
+            <div class="img-row" style="margin-top:12px;">
+                <img src="https://static.wixstatic.com/media/27cb0c_13f7a905a28c4f8cb3810b31d00d782f~mv2.jpg/v1/fill/w_312,h_178,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/HTML-CSS.jpg" alt="HTML CSS" />
+                <img src="https://static.wixstatic.com/media/27cb0c_a3c488f87342450ab2bebe8e7968b033~mv2.jpg/v1/fill/w_282,h_130,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/php-sql.jpg" alt="PHP SQL" />
+                <img src="https://static.wixstatic.com/media/27cb0c_75c5e27d38f843128d1e0e693ee1fa0f~mv2.png/v1/fill/w_312,h_178,al_c,q_85,enc_avif,quality_auto/image0.png" alt="Projet code" />
+            </div>
+            <p style="margin-top:16px;">J'ai pu également expérimenter le SQL, qui est un langage de base de données, à travers différents exercices de formations. La matière SLAM m'a enseigné les fondements de l'informatique et son évolution, afin de comprendre comment nous sommes arrivés à ce niveau de technologie.</p>
+        </div>
+
+        <!-- SISR -->
+        <div class="project-section">
+            <h3>Projets Scolaires partie SISR</h3>
+            <p>En plus de la matière SLAM, j'ai été confronté à une autre matière qui devient ma spécialité primaire, la matière SISR (Solution d'Infrastructure, Système et Réseaux). Les projets de cette matière ont été plus remplis et plus précis que celle de la matière SLAM.</p>
+            <p>Dans le cadre de notre formation BTS SIO option SISR, nous avons mené en groupe un projet complet : déployer et administrer une infrastructure informatique sur une baie physique réelle. Ce projet nous a permis de mettre en pratique l'ensemble des compétences acquises durant la formation — installation matérielle, virtualisation, administration système et supervision réseau.</p>
+
+            <div class="sisr-modules">
+                <div class="sisr-module">
+                    <div class="sisr-module-title"><span class="dot dot-rack"></span>Architecture sur baie réelle</div>
+                    <p>Mise en place d'une baie informatique physique avec 2 serveurs dédiés et des switchs managés. Câblage structuré, organisation des équipements en rack et gestion des connexions réseau entre les machines.</p>
+                    <div class="tags"><span class="tag">Baie</span><span class="tag">Serveurs</span><span class="tag">Switch</span><span class="tag">RJ45</span></div>
+                </div>
+                <div class="sisr-module">
+                    <div class="sisr-module-title"><span class="dot dot-proxmox"></span>Proxmox VE</div>
+                    <p>Installation et configuration de Proxmox Virtual Environment sur les serveurs physiques. Création et gestion de machines virtuelles (VM) et de conteneurs LXC depuis l'interface web de l'hyperviseur.</p>
+                    <div class="tags"><span class="tag">Proxmox</span><span class="tag">Hyperviseur</span><span class="tag">VM</span><span class="tag">LXC</span></div>
+                </div>
+                <div class="sisr-module">
+                    <div class="sisr-module-title"><span class="dot dot-ad"></span>Active Directory · WS 2022</div>
+                    <p>Déploiement d'un Active Directory sous Windows Server 2022 en machine virtuelle Proxmox. Configuration du contrôleur de domaine, création d'utilisateurs et de groupes, mise en place de GPO et jonction des machines au domaine.</p>
+                    <div class="tags"><span class="tag">AD DS</span><span class="tag">GPO</span><span class="tag">DNS</span><span class="tag">DHCP</span></div>
+                </div>
+                <div class="sisr-module">
+                    <div class="sisr-module-title"><span class="dot dot-zabbix"></span>Supervision réseau · Zabbix</div>
+                    <p>Mise en place d'une solution de supervision avec Zabbix, déployée en VM Proxmox. Monitoring des hôtes, des services réseau et des ressources système. Configuration d'alertes et de tableaux de bord.</p>
+                    <div class="tags"><span class="tag">Zabbix</span><span class="tag">Monitoring</span><span class="tag">SNMP</span><span class="tag">Alertes</span></div>
+                </div>
+            </div>
+
+            <div class="sisr-baie-imgs" style="margin-bottom:28px;">
+                <div class="img-item">
+                    <img
+                        class="logo-bg"
+                        src="https://www.zabbix.com/img/logo/zabbix_logo_500x131.png"
+                        alt="Zabbix — supervision réseau"
+                        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Zabbix_logo.svg/500px-Zabbix_logo.svg.png';"
+                    />
+                    <span class="img-caption">Zabbix — outil de supervision</span>
+                </div>
+            </div>
+
+            <p>J'ai pu réaliser des schémas de réseaux sur le logiciel Cisco Packet Tracer, un logiciel très efficace pour virtualiser et imiter du réseautage sans prendre le risque de mal configurer de vrais appareils. Nous avons pu, en classe, réaliser différentes topologies de réseaux (en étoile, en bus, en anneaux, ...) afin de comprendre les multiples façons de créer du réseau dans une organisation professionnelle ou non professionnelle.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_1f1e719d4ddc415bb1f0e2cd9cec4f4a~mv2.jpg/v1/fill/w_654,h_361,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/hq720.jpg" alt="Topologie en étoile sur Packet Tracer" />
+            </div>
+            <p class="img-caption">Topologie en étoile sur Packet Tracer</p>
+            <p style="margin-top:16px;">La principale idée du réseau est de faire communiquer des machines entre elles, s'échangeant des informations, des données ou tout type d'objets informatiques. Ainsi, j'ai pu étudier le protocole DHCP, protocole qui permet d'attribuer un bail d'une adresse IP pendant une certaine durée lors de sa connexion. L'étude du domaine, ce dernier étant un système reliant plusieurs machines dans un même regroupement. Ou encore le DNS (Domain Name Server) étant un serveur capable de traduire le langage de l'IP en nom lisible.</p>
+
+            <h4>Projet d'entreprise fictive GSB</h4>
+            <p>J'ai aussi été amené à travailler en groupe pour renouveler l'architecture informatique d'une entreprise fictive. Nous avons effectué la recherche d'équipement matériel adéquat pour les employés comme les ordinateurs, les solutions logiciels (anti-virus, vpn), ou encore des éléments plus techniques telles que la plage d'adressage IP et les équipements réseaux.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_d9ac2bc350c441efaa920a608c7d2f63~mv2.png/v1/fill/w_355,h_208,al_c,lg_1,q_85,enc_avif,quality_auto/image_2025-06-21_003055420.png" alt="Schéma GSB" />
+                <img src="https://static.wixstatic.com/media/27cb0c_145cf56881cc487da2571af2d4fb7b27~mv2.png/v1/fill/w_600,h_350,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/image_2025-06-21_003247914.png" alt="Architecture réseau GSB" />
+                <img src="https://static.wixstatic.com/media/27cb0c_0292ca465bed42adb9af1a4964ebc65c~mv2.png/v1/fill/w_975,h_483,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/image_2025-06-21_003336542.png" alt="Tableau projet GSB" style="height:100px;" />
+            </div>
+            <div class="img-row" style="margin-top:12px;">
+                <img src="https://static.wixstatic.com/media/27cb0c_98fa0da7c04443bcbd56b205245b6e7d~mv2.png/v1/fill/w_600,h_281,al_c,q_85,enc_avif,quality_auto/image_2025-06-22_122611600.png" alt="Machines virtuelles" />
+            </div>
+            <p class="img-caption">Travail sur machines virtuelles</p>
+            <p style="margin-top:14px;">Travailler sur des machines virtuelles a aussi fait partie de ma formation, me faisant découvrir, par des exemples et de la pratique concrète, comment fonctionnent les serveurs et les domaines. J'ai pu simuler du Windows Server et connecter les machines entre elles avec des IP fixes.</p>
+        </div>
+
+        <!-- Stage -->
+        <div class="project-section">
+            <h3>Projets en entreprise</h3>
+            <h4>Stage - Seine-Saint-Denis Habitat</h4>
+            <p>Lors de mes passages en entreprise, notamment durant mon stage, j'ai été amené à réaliser plusieurs projets. J'ai effectué mon stage auprès de Seine-Saint-Denis Habitat dans la commune de Bobigny. Cette entreprise est le premier bailleur social du département gérant environ 32 000 logements sur une trentaine de communes réparties dans toute la Seine-Saint-Denis.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_42bead38d15f4d7d9864781d62e3f42d~mv2.png/v1/fill/w_505,h_276,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/image_2025-06-25_233624539.png" alt="Seine-Saint-Denis Habitat" />
+                <img src="https://static.wixstatic.com/media/27cb0c_3371abb74dfa4a47a86c5064d3a6680b~mv2.jpg/v1/fill/w_361,h_149,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1255.jpg" alt="Travail stage 1" />
+                <img src="https://static.wixstatic.com/media/27cb0c_6e9691c5f5cf4fb091d9ba4c80cc13f7~mv2.jpg/v1/fill/w_361,h_158,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1256.jpg" alt="Travail stage 2" />
+            </div>
+
+            <h4>Missions réalisées :</h4>
+            <p><strong style="color:#ccc;">Masterisation d'ordinateurs :</strong><br>
+            L'une de mes premières missions a été de masteriser des ordinateurs. Le rôle de la masterisation est de rendre tous les ordinateurs similaires avec les mêmes fichiers, dossiers ou logiciels. L'objectif principal est que chaque utilisateur se retrouve avec la même configuration d'ordinateur pour pouvoir travailler. Ainsi, j'ai réalisé plus d'une cinquantaine de masterisations.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_818eb5fd794c4abaaf4402a9c850c4cb~mv2.jpg/v1/fill/w_384,h_200,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/image6.jpg" alt="Masterisation" />
+                <img src="https://static.wixstatic.com/media/27cb0c_b8856ccd8a2b46dcb3ae7b479717c2db~mv2.jpg/v1/fill/w_384,h_296,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1281.jpg" alt="Ordinateurs masterisés" />
+            </div>
+
+            <p style="margin-top:18px;"><strong style="color:#ccc;">Installation de postes et stations d'accueil :</strong><br>
+            Une fois les masterisations effectuées, j'ai pu participer à l'installation de postes et de stations d'accueil. Les stations d'accueil sont de petits boîtiers très utiles qui servent à brancher tout type de câbles, facilitant la mobilité et réduisant l'espace encombrant d'une tour.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_6611d72f6b434b18bf2dc2a607e541ce~mv2.jpg/v1/fill/w_442,h_331,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1260.jpg" alt="Installation poste" />
+                <img src="https://static.wixstatic.com/media/27cb0c_59404ad9f59547ac8ebc27c005a66853~mv2.jpg/v1/fill/w_442,h_331,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1261.jpg" alt="Station d'accueil" />
+            </div>
+
+            <p style="margin-top:18px;"><strong style="color:#ccc;">Support IT et tests :</strong><br>
+            Le métier comprend également du support IT et du test de matériel informatique. J'ai eu à contacter des collaborateurs afin de résoudre leurs problèmes via la gestion de tickets informatiques. Il m'a aussi été confié d'effectuer des tests de fonctionnalités des machines, en vérifiant la partie hardware ainsi que des éléments de la partie software.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_4dc22e08b02e4c0b81a57188280adbe3~mv2.png/v1/fill/w_330,h_309,al_c,q_85,enc_avif,quality_auto/image_2025-06-23_220742543.png" alt="HWinfo" />
+                <img src="https://static.wixstatic.com/media/27cb0c_d0697a36a2d341cb85b5fa0a71c1e265~mv2.png/v1/fill/w_459,h_309,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/image_2025-06-23_221136402.png" alt="Tests hardware" />
+            </div>
+
+            <p style="margin-top:18px;"><strong style="color:#ccc;">Transferts de données et démontage :</strong><br>
+            Nous avons réalisé des transferts de données entre ordinateurs. Il m'arrivait aussi d'avoir à démonter les ordinateurs pour remplacer des composants tels que les cartes NVMe. Je fus accompagné pour réaliser ces tâches jusqu'à les faire en total autonomie par la suite.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_86fae993a9e14192a150b40dd8e5a6c8~mv2.png/v1/fill/w_600,h_453,al_c,q_85,enc_avif,quality_auto/image_2025-06-23_221427273.png" alt="Transfert de données" />
+            </div>
+
+            <p style="margin-top:18px;"><strong style="color:#ccc;">Brassage réseau :</strong><br>
+            Avec un autre stagiaire, nous avons effectué un travail d'équipe concernant la baie de brassage. Nous avons dû effectuer des contrôles concernant les branchements RJ45 et vérifier si ces derniers étaient bien actifs, non inversés ou branchés inutilement. Cette expérience était ma première mission en lien direct avec le réseau de l'entreprise.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_bf0351824c874dfda580286a931d9813~mv2.jpg/v1/fill/w_323,h_256,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_bf0351824c874dfda580286a931d9813~mv2.jpg" alt="Baie de brassage" />
+                <img src="https://static.wixstatic.com/media/27cb0c_38ec30c3077346b8a7d849e22080d4cf~mv2.jpg/v1/fill/w_397,h_529,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_1282.jpg" alt="Travail brassage" />
+                <img src="https://static.wixstatic.com/media/27cb0c_cccf5592e0984500b8d11193154c1055~mv2.jpg/v1/fill/w_330,h_363,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_cccf5592e0984500b8d11193154c1055~mv2.jpg" alt="Câblage réseau" />
+            </div>
+
+            <h4>Alternance - 3it-consulting</h4>
+            <p>Depuis le 12 Novembre 2025, je suis sous contrat d'alternance avec l'entreprise : 3it-consulting. Cette entreprise, située à Chauconin-Neufmontiers en Seine-et-Marne, n'est gérée que par une seule personne en freelance et existe depuis 2022. Mon supérieur, M. Barlier, m'a accordé sa confiance et son expertise pour me former et m'enseigner les bases du métier de Technicien Système Réseau.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_0f924e401c3c451dbb69dc1b2a9df0cb~mv2.png/v1/fill/w_421,h_319,al_c,q_85,enc_avif,quality_auto/image_2025-11-28_130426401.png" alt="3it-consulting" />
+            </div>
+
+            <h4>Projets réalisés chez 3it-consulting :</h4>
+            <p><strong style="color:#ccc;">Microsoft 365 :</strong><br>
+            Nous travaillons majoritairement avec Microsoft 365 pour créer des architectures et hiérarchies de comptes. J'ai notamment travaillé sur la configuration de SharePoint pour la gestion documentaire et PowerAutomate pour automatiser le traitement des documents scannés.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_8d0f929144ac462b988af44f65d7a450~mv2.png/v1/fill/w_365,h_357,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_8d0f929144ac462b988af44f65d7a450~mv2.png" alt="SharePoint" />
+                <img src="https://static.wixstatic.com/media/27cb0c_10f53795815c49428e187e1cccde8a61~mv2.png/v1/fill/w_365,h_357,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_10f53795815c49428e187e1cccde8a61~mv2.png" alt="PowerAutomate" />
+            </div>
+            <p style="margin-top:5px;"><span class="img-caption" style="display:inline;">SharePoint</span> &nbsp;·&nbsp; <span class="img-caption" style="display:inline;">PowerAutomate</span></p>
+
+            <p style="margin-top:18px;"><strong style="color:#ccc;">Jotelulu - Gestion de serveurs :</strong><br>
+            Pour gérer toutes les organisations avec lesquelles nous travaillons, nous utilisons un service web nommé Jotelulu. Cette plateforme nous permet de regrouper et gérer facilement plusieurs architectures de serveurs via la même interface. J'ai travaillé sur la configuration et la gestion de serveurs Windows pour différents clients.</p>
+            <div class="img-row">
+                <img src="https://static.wixstatic.com/media/27cb0c_c681ab63b4b34ef0b9f3912fc064cd3e~mv2.png/v1/fill/w_600,h_300,al_c,q_85,enc_avif,quality_auto/27cb0c_c681ab63b4b34ef0b9f3912fc064cd3e~mv2.png" alt="Jotelulu interface" />
+                <img src="https://static.wixstatic.com/media/27cb0c_dec04794020e4782a36bb6e04deb0c8e~mv2.png/v1/fill/w_458,h_302,al_c,q_85,enc_avif,quality_auto/27cb0c_dec04794020e4782a36bb6e04deb0c8e~mv2.png" alt="Jotelulu dashboard" />
+                <img src="https://static.wixstatic.com/media/27cb0c_3bf28ec9ae0a47a294bcb1ed25949d05~mv2.png/v1/fill/w_469,h_195,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_3bf28ec9ae0a47a294bcb1ed25949d05~mv2.png" alt="Jotelulu serveurs" />
+            </div>
+            <p class="img-caption">Gestion des serveurs Windows via Jotelulu</p>
+        </div>
+
+        <!-- Tableau de compétences -->
+        <div class="project-section">
+            <h3>Tableau de compétences</h3>
+            <p>Retrouvez l'ensemble de mes compétences acquises tout au long de ma formation et de mes expériences professionnelles.</p>
+            <a href="https://d9603352-1bf2-4f1a-90de-981b8fa92a4c.filesusr.com/ugd/27cb0c_a334a0f7d60840a5a6337cf6cc75a848.pdf" class="skills-link" target="_blank">📄 Télécharger le tableau de compétences</a>
+        </div>
+    </div>
+</section>
+
+<!-- VEILLE -->
+<section id="veille">
+    <div class="container">
+        <div class="section-number">04 / ACTUALITÉ</div>
+        <h2>Veille Technologique</h2>
+        <p class="section-intro">Le monde de l'informatique et du numérique est un monde fascinant qui ne cesse de s'améliorer au fur et à mesure des années, mois, jours ou heures. Rester informé est primordial pour ne pas être dépassé. C'est là toute l'importance d'une veille technologique qui permet de se tenir au courant des nouvelles actualités et des avancées du domaine.</p>
+        <p style="color:#888;font-size:.95rem;margin-bottom:40px;">Perdre le fil n'est pas une option lorsque nous voulons nous plonger dans cet univers et l'information reste au cœur de l'informatique. Voici donc une présentation de ma veille technologique !</p>
+
+        <div class="project-section">
+            <h3>Mes sources d'information</h3>
+            <p>Pour me tenir informé dans le milieu de l'informatique, j'utilise de nombreux moyens :</p>
+            <div class="sources-grid">
+                <div class="source-card"><div class="emoji">📊</div><h4>High-Tech · LeBigData</h4><a href="https://www.lebigdata.fr" target="_blank">www.lebigdata.fr</a></div>
+                <div class="source-card"><div class="emoji">🔒</div><h4>Cybersécurité · The Hacker News</h4><a href="https://thehackernews.com" target="_blank">thehackernews.com</a></div>
+                <div class="source-card"><div class="emoji">🌐</div><h4>Réseau · Cisco Blog</h4><a href="https://blogs.cisco.com/networking" target="_blank">blogs.cisco.com</a></div>
+                <div class="source-card"><div class="emoji">📱</div><h4>Réseaux sociaux</h4><span style="color:#888;font-size:.78rem;">YouTube, Reddit, TikTok, Instagram...</span></div>
+            </div>
+            <p>Exemple d'influenceur Informatique de qualité :</p>
+            <div class="micode-banner">
+                <img src="https://static.wixstatic.com/media/27cb0c_ad0dc1c800bf41b1a32d982c6e32dc5d~mv2.png/v1/fill/w_840,h_233,al_c,lg_1,q_85,enc_avif,quality_auto/27cb0c_ad0dc1c800bf41b1a32d982c6e32dc5d~mv2.png" alt="Micode" />
+            </div>
+            <p>Avec ses 1,7 Millions d'abonnés et ses 110 Millions de vues sur YouTube, Micode représente une référence dans le milieu de l'Informatique. Il possède également un compte Instagram de 90 000 abonnés environ.</p>
+        </div>
+
+<div class="content-block">
+                <h3>La place de la France sur le marché de l'Intelligence Artificielle</h3>
+                <p>
+                    Voici un exemple de ce que j'apprends au quotidien avec mon information personnelle. Je vais traiter d'un sujet très intéressant et qu'il est important d'avoir en connaissance pour soi mais aussi pour l'avenir.
+                </p>
+                <p>
+                    Le milieu de l'Intelligence Artificielle, un domaine de l'informatique en pleine explosion depuis quelques années, nous offre énormément de nouvelles possibilités. Cependant, l'IA ne date pas d'hier malgré sa popularité récente et son exploitation assez intensive de plusieurs organisations, étudiants ou gouvernements. Deux pays se sont réellement démarqués ces dernières années, les États-Unis et la Chine, cependant un pays cherche à développer sa propre IA pour rester en course, la France.
+                </p>
+
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_abb8984096c6405db41d2ed21f06e5a6~mv2.png/v1/fill/w_575,h_554,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_abb8984096c6405db41d2ed21f06e5a6~mv2.png" alt="Stratégie IA France">
+                    </div>
+                </div>
+
+                <h4>La stratégie française</h4>
+                <p>
+                    En effet, la France a, depuis 2018, lancé sa campagne de mobilisation au développement de sa propre intelligence artificielle. Ce projet a pour but de mettre la France à un rang élevé sur les nouvelles technologies et, ainsi, ne pas être dépendante des autres puissances. Cela permettrait au pays de concurrencer les gros du domaine de l'IA tel que ChatGPT pour les USA ou Deepseek pour la Chine.
+                </p>
+
+                <h4>Mistral IA - Le champion français</h4>
+                <p>
+                    Notre prodige sur lequel nous plaçons beaucoup d'espoir se nomme Mistral IA. Cette entreprise a été fondée en Avril 2023 et laisse présager un bel avenir pour le futur de l'IA française.
+                </p>
+
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_05a7c79368fd4c8c9214d60ddcd4bb3d~mv2.png/v1/fill/w_719,h_368,al_c,lg_1,q_85,enc_avif,quality_auto/27cb0c_05a7c79368fd4c8c9214d60ddcd4bb3d~mv2.png" alt="Mistral IA">
+                    </div>
+                </div>
+
+                <p>Comme annoncé sur son site, cette IA a de grandes ambitions. Elle peut déjà :</p>
+                
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_ac1c4cd8449f4dd998f5c8436caa47eb~mv2.png/v1/fill/w_600,h_211,al_c,lg_1,q_85,enc_avif,quality_auto/27cb0c_ac1c4cd8449f4dd998f5c8436caa47eb~mv2.png" alt="Mistral apprentissage">
+                    </div>
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_8e575bfa808647b5a647b2cf9fd82fa5~mv2.png/v1/fill/w_600,h_197,al_c,q_85,enc_avif,quality_auto/27cb0c_8e575bfa808647b5a647b2cf9fd82fa5~mv2.png" alt="Mistral automatisation">
+                    </div>
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_445061731aaf40cfb1819ab06d802086~mv2.png/v1/fill/w_600,h_188,al_c,lg_1,q_85,enc_avif,quality_auto/27cb0c_445061731aaf40cfb1819ab06d802086~mv2.png" alt="Mistral hébergement">
+                    </div>
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_ea51b0ba8d9449909ae42a1a076b6c40~mv2.png/v1/fill/w_600,h_188,al_c,lg_1,q_85,enc_avif,quality_auto/27cb0c_ea51b0ba8d9449909ae42a1a076b6c40~mv2.png" alt="Mistral sécurité">
+                    </div>
+                </div>
+                
+                <ul>
+                    <li>Apprendre en fonction de notre utilisation</li>
+                    <li>S'automatiser en format d'entreprise</li>
+                    <li>Être utilisée sur n'importe quel hébergement</li>
+                    <li>Être équipée d'une sécurité accrue et efficace</li>
+                </ul>
+
+                <h4>Positionnement de la France</h4>
+                <p>
+                    La France se positionne aujourd'hui comme le premier pays européen du secteur. 1,3 Milliards d'Euros ont été investis dans le développement de l'IA Made In France et ce budget atteindra très prochainement les 2,1 Milliards d'Euros d'ici 2030.
+                </p>
+                <p>
+                    Avec ses recherches, elle se positionne aussi à la 3e place mondiale des pays les plus actifs dans la science de l'IA et ces chiffres ne font qu'augmenter. Avec des atouts majeurs comme l'implémentation récente de datacenters ou une électricité saine et stable, la France se projette vers un avenir positif et radieux.
+                </p>
+
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_4a06a4cc2aa1430c81060f646d5e44b3~mv2.png/v1/fill/w_408,h_600,al_c,q_85,enc_avif,quality_auto/27cb0c_4a06a4cc2aa1430c81060f646d5e44b3~mv2.png" alt="Stats IA France">
+                    </div>
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_f727bab83aa547cabdb400795fca0eae~mv2.png/v1/fill/w_526,h_600,al_c,q_85,enc_avif,quality_auto/27cb0c_f727bab83aa547cabdb400795fca0eae~mv2.png" alt="Business France IA">
+                    </div>
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_f6db6d3a83034279bb635f0c99fc24fc~mv2.png/v1/fill/w_444,h_356,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/27cb0c_f6db6d3a83034279bb635f0c99fc24fc~mv2.png" alt="Investissements IA">
+                    </div>
+                </div>
+
+                <h4>Formation et éthique</h4>
+                <p>
+                    Le pays s'investit aussi dans la formation de ses jeunes. De nombreuses écoles informatiques françaises se voient instruire les fondements de l'intelligence artificielle afin de créer les futures pépites de la nation. Ayant déjà un bon nombre d'experts dans ses rangs, la France cherche constamment à se renforcer et à devenir un pionnier.
+                </p>
+                <p>
+                    Avec un bond immense de la 13e place en 2023, à la 5e place en 2024, au Global AI Index, unité qui sert à mesurer le niveau technologique des nations sur l'intelligence artificielle, elle se permet de prendre beaucoup d'assurance dans son projet et de se développer très rapidement.
+                </p>
+                <p>
+                    Néanmoins, contrairement aux controverses des grandes puissances d'intelligence artificielle, la France promet de bâtir une IA éthique, respectant les données personnelles et de ne pas les collecter à des fins commerciales.
+                </p>
+
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_7da16651e5cf4f1e87318ce6d0df6406~mv2.png/v1/fill/w_600,h_58,al_c,q_85,enc_avif,quality_auto/27cb0c_7da16651e5cf4f1e87318ce6d0df6406~mv2.png" alt="Global AI Index">
+                    </div>
+                    <div class="image-item">
+                        <img src="https://static.wixstatic.com/media/27cb0c_87c1f394a8224f1684cafe963347f74b~mv2.png/v1/fill/w_600,h_358,al_c,q_85,enc_avif,quality_auto/27cb0c_87c1f394a8224f1684cafe963347f74b~mv2.png" alt="IA éthique Forbes">
+                    </div>
+                </div>
+
+                <h4>Une vision européenne</h4>
+                <p>
+                    Au-delà de la France, c'est toute l'Europe qui est derrière ce projet. Bien que la France en soit le leader, l'idée principale est d'apporter une troisième voie pour concurrencer la Chine et les États-Unis.
+                </p>
+            </div>
+
+            <div class="quote-block">
+                L'IA prend une place très importante au sein de nos vies pour des tâches banales ou plus professionnelles. Dans cet ère numérique, le pays cherche à regagner en notoriété et est prêt à investir énormément de moyens pour y parvenir.
+            </div>
+
+            <div class="content-block">
+                <h4>Pour Conclure</h4>
+                <p>
+                    Nous sommes en train d'assister à une bataille technologique entre trois camps qui cherchent à repousser les limites de cette technologie. Il est ainsi possible d'imaginer que l'IA puisse intervenir dans des domaines tels que la gestion réseau en milieu professionnel, ou dans d'autres caractéristiques de l'informatique.
+                </p>
+                <p>
+                    Nous pourrions voir une automatisation des réseaux, complètement entretenue et maintenue par une IA ou des applications/logiciels entièrement développés par Intelligence Artificielle. Mais n'allons-nous pas trop loin avec cette technologie qui donne une impression de ressource inépuisable ?
+                </p>
+                <p>
+                    Il y a beaucoup de points positifs à en tirer mais également du négatif. Si cette technologie est utilisable pour faire le bien, elle peut également être utilisée à mauvais escient. Nous prenons le risque de supprimer l'implication humaine dans l'informatique et plus encore, d'autres disciplines comme l'art pourraient bien être mises en danger.
+                </p>
+                <p>
+                    Cette technologie des temps modernes n'est pas encore maîtrisée et n'a pas encore exploité tout son potentiel. La question qui reste encore dans la tête de beaucoup de personnes c'est : comment cette dernière risque-t-elle d'évoluer ?
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>Lukas Mensa</h3>
+                <p>
+                    Étudiant en BTS SIO option SISR. Passionné par l'infrastructure réseau, la cybersécurité et les nouvelles technologies.
+                </p>
+                <p style="font-size: 0.9rem; margin-top: 2rem;">
+                    Portfolio créé avec passion et attention aux détails.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#parcours">Parcours</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#veille">Veille</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:contact@lukasmensa.fr">Email</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Lukas Mensa. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animatable elements
+        document.querySelectorAll('.section-header, .content-block, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
